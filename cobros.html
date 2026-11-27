@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cobros de Cuota</title>
+
+    <link rel="stylesheet" href="cobros.css">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>REGISTRO DE COBROS</h1>
+
+        <div class="campo campo-completo" id="info-club-cobro" style="margin-bottom: 18px; text-align: center;">
+            <label>Verificando club...</label>
+        </div>
+
+        <form id="formulario-cobro">
+
+            <div class="formulario">
+
+                <div class="campo">
+                    <label for="dni">DNI:</label>
+                    <input
+                        type="text"
+                        id="dni"
+                        inputmode="numeric"
+                        maxlength="8"
+                        placeholder="Ingrese DNI del socio"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="nombre">Apellido y Nombre:</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Se completa al ingresar DNI"
+                        readonly
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" required>
+                        <option value="">Seleccione categoría</option>
+                        <option value="Infantil">Infantil</option>
+                        <option value="Juvenil">Juvenil</option>
+                        <option value="Mayor">Mayor</option>
+                    </select>
+                </div>
+
+                <!-- CONCEPTO DEL PAGO -->
+
+                <div class="campo">
+                    <label for="cuota">Concepto del pago:</label>
+                    <select id="cuota" required>
+                        <option value="">Seleccione concepto</option>
+                        <option value="Cuota mensual">Cuota mensual</option>
+                        <option value="Inscripción">Inscripción</option>
+                        <option value="Matrícula">Matrícula</option>
+                        <option value="Uniforme">Uniforme</option>
+                        <option value="Actividades">Actividades</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <!-- PERÍODO -->
+
+                <div class="campo">
+                    <label for="periodo">Período que paga:</label>
+                    <input
+                        type="month"
+                        id="periodo">
+                </div>
+
+                <!-- IMPORTE -->
+
+                <div class="campo">
+                    <label for="importe">Importe $:</label>
+                    <input
+                        type="number"
+                        id="importe"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Ingrese importe"
+                        required>
+                </div>
+
+                <!-- FORMA DE PAGO -->
+
+                <div class="campo">
+                    <label for="forma-pago">Forma de Pago:</label>
+                    <select id="forma-pago" required>
+                        <option value="">Seleccione medio de pago</option>
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Transferencia">Transferencia</option>
+                        <option value="Mixto">Mixto</option>
+                    </select>
+                </div>
+
+                <!-- FECHA -->
+
+                <div class="campo">
+                    <label for="fecha">Fecha de pago:</label>
+                    <input
+                        type="date"
+                        id="fecha"
+                        required>
+                </div>
+
+                <!-- OBSERVACIONES -->
+
+                <div class="campo campo-completo">
+                    <label for="observaciones">Observaciones:</label>
+                    <input
+                        type="text"
+                        id="observaciones"
+                        placeholder="Detalle adicional del pago">
+                </div>
+
+            </div>
+
+            <div class="botones">
+
+                <button type="submit" id="btn-registrar-cobro" class="btn-registrar">
+                    REGISTRAR COBRO
+                </button>
+
+                <a href="menu.html" class="btn-inicio">
+                    VOLVER AL MENÚ
+                </a>
+
+            </div>
+
+            <p id="mensaje-cobro" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="cobros.js"></script>
+
+</body>
+</html>

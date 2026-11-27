@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Socios</title>
+    <link rel="stylesheet" href="registro.css">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>REGISTRO DE SOCIOS</h1>
+
+        <div class="campo campo-completo" id="info-club-registro" style="margin-bottom: 18px; text-align: center;">
+            <label>Cargando datos del club...</label>
+        </div>
+
+        <form id="formulario-registro">
+
+            <div class="formulario">
+
+                <div class="campo">
+                    <label for="dni">DNI:</label>
+                    <input type="text" id="dni" inputmode="numeric"
+                    maxlength="8" placeholder="Ingrese su DNI" required>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">Fecha de Nacimiento:</label>
+                    <input type="date" id="fecha">
+                </div>
+
+                <div class="campo">
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido"
+                    placeholder="Ingrese apellido" required>
+                </div>
+
+                <div class="campo">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre"
+                    placeholder="Ingrese nombre" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" placeholder="Ej: 3888123456">
+                </div>
+
+                <div class="campo">
+                    <label for="email">Email (opcional):</label>
+                    <input type="email" id="email" placeholder="correo@ejemplo.com">
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" required>
+                        <option value="">Seleccione categoría</option>
+                        <option value="Infantil">Infantil</option>
+                        <option value="Juvenil">Juvenil</option>
+                        <option value="Mayor">Mayor</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="tutor">Tutor (opcional - Apellido y Nombre):</label>
+                    <input type="text" id="tutor" placeholder="Completar si es menor de edad">
+                </div>
+
+                <div class="campo">
+                    <label for="cuota">Concepto de Pago:</label>
+                    <select id="cuota">
+                        <option value="">Sin pago inicial</option>
+                        <option value="Inscripción">Inscripción</option>
+                        <option value="Cuota mensual">Cuota mensual</option>
+                        <option value="Matrícula">Matrícula</option>
+                        <option value="Uniforme">Uniforme</option>
+                        <option value="Actividades">Actividades</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="pago">Forma de Pago:</label>
+                    <select id="pago">
+                        <option value="">Seleccione medio de pago</option>
+                        <option value="Efectivo">Efectivo</option>
+                        <option value="Transferencia">Transferencia</option>
+                        <option value="Mixto">Mixto</option>
+                    </select>
+                </div>
+
+                <div class="campo importe">
+                    <label for="importe">Importe $</label>
+                    <input type="number" id="importe" min="0" step="0.01" placeholder="0.00">
+                </div>
+
+            </div>
+
+            <div class="terminos">
+                <input type="checkbox" id="acepto" required>
+                <label for="acepto">
+                    Acepto el reglamento y los términos de la institución
+                </label>
+            </div>
+
+            <button type="submit" id="btn-guardar-socio">REGISTRAR SOCIO</button>
+
+            <p id="mensaje-registro" style="margin-top: 15px; text-align: center; font-weight: bold;"></p>
+
+            <div style="margin-top: 18px; text-align: center;">
+                <a href="menu.html" style="color: #15365d; font-weight: bold; text-decoration: none;">← VOLVER AL MENÚ</a>
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="registro.js"></script>
+
+</body>
+</html>

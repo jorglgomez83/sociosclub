@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MENÚ PRINCIPAL - Sistema de Clubes</title>
+
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>MENÚ PRINCIPAL</h1>
+
+        <!-- Información de sesión usando la estructura original .campo -->
+        <div class="campo" id="info-usuario">
+            <label>Verificando sesión...</label>
+        </div>
+
+        <!-- Selector de club exclusivo para ADMIN (usa tu clase original .campo) -->
+        <div class="campo" id="bloque-selector-club" hidden>
+            <label for="select-club-admin">Club activo:</label>
+            <select id="select-club-admin">
+                <option value="TODOS">Todos los clubes (Vista general)</option>
+            </select>
+        </div>
+
+        <div class="botones">
+
+            <a href="cobros.html" class="btn-registrar">
+                COBROS
+            </a>
+
+            <a href="consultas.html" class="btn-registrar">
+                CONSULTA
+            </a>
+
+            <a href="registro.html" class="btn-registrar">
+                REGISTRO DE SOCIOS
+            </a>
+
+            <button type="button" id="btn-cerrar" class="btn-cerrar">
+                CERRAR SESIÓN
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- Conexión con Supabase (URL completa corregida) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+
+    <script src="supabase.js"></script>
+    
+
+    <!-- Lógica del menú -->
+    <script src="menu.js"></script>
+
+</body>
+</html>
